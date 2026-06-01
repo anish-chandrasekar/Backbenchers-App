@@ -29,10 +29,10 @@ export default function AppTabs() {
       </NativeTabs.Trigger>
 
       <NativeTabs.Trigger name="rewards">
-        <NativeTabs.Trigger.Label>Rewards</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Label>Wallet</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon
-          sf={{ default: 'gift', selected: 'gift.fill' }}
-          md={{ default: 'redeem', selected: 'redeem' }}
+          sf={{ default: 'creditcard', selected: 'creditcard.fill' }}
+          md={{ default: 'account_balance_wallet', selected: 'account_balance_wallet' }}
         />
       </NativeTabs.Trigger>
 

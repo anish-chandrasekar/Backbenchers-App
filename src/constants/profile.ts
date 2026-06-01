@@ -15,10 +15,10 @@ export type ProfileMenuItem = {
 };
 
 export const MOCK_PROFILE = {
-  name: 'Anish Kumar',
-  email: 'anish.kumar@students.nitr.edu',
+  name: 'Virat Kohli',
+  email: 'virat.kohli@nitrkl.ac.in',
   campus: 'NIT Rourkela',
-  studentId: 'NIT2024-1847',
+  studentId: '18cs018',
   year: '3rd year · CSE',
   verified: true,
   dealsSaved: 24,

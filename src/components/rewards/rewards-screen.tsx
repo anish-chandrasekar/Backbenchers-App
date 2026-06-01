@@ -131,7 +131,7 @@ export function RewardsScreen() {
           </Pressable> */}
         </View>
 
-        <BCard balanceBp={MOCK_BP_BALANCE} memberName="Anish Kumar" />
+        <BCard balanceBp={MOCK_BP_BALANCE} memberName=" Virat Kohli" />
 
         <WalletQuickActions
           actions={[
