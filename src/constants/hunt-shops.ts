@@ -32,6 +32,9 @@ export const RADIUS_OPTIONS = [
   { label: '2 km', meters: 2000 },
   { label: '5 km', meters: 5000 },
   { label: '10 km', meters: 10000 },
+  { label: '15 km', meters: 15000 },
+  { label: '25 km', meters: 25000 },
+  { label: '50 km', meters: 50000 },
 ] as const;
 
 export const HUNT_SHOPS: HuntShop[] = [

@@ -1,4 +1,5 @@
 import type { BrandGradientKey } from '@/constants/brand';
+import { supabase } from '@/utils/supabase';
 
 export type PromoSlide = {
   id: string;
@@ -6,13 +7,6 @@ export type PromoSlide = {
   subtitle: string;
   cta: string;
   gradient: BrandGradientKey;
-};
-
-export type Category = {
-  id: string;
-  label: string;
-  emoji: string;
-  color: string;
 };
 
 export type Offer = {
@@ -59,15 +53,56 @@ export const PROMO_SLIDES: PromoSlide[] = [
     gradient: 'banner',
   },
 ];
+console.log()
+export type Category = {
+  id: string;
+  label: string;
+  image: string;
+};
 
-export const CATEGORIES: Category[] = [
-  { id: 'food', label: 'Food', emoji: '🍕', color: '#DDD6FE' },
-  { id: 'coffee', label: 'Coffee', emoji: '☕', color: '#E9D5FF' },
-  { id: 'study', label: 'Study', emoji: '📚', color: '#C4B5FD' },
-  { id: 'fitness', label: 'Fitness', emoji: '💪', color: '#EDE9FE' },
-  { id: 'fashion', label: 'Fashion', emoji: '👟', color: '#F3E8FF' },
-  { id: 'tech', label: 'Tech', emoji: '💻', color: '#E0E7FF' },
-];
+export async function getCategories(): Promise<Category[]> {
+  const { data: folders, error } = await supabase.storage
+    .from('images')
+    .list('categories', { limit: 100 });
+
+  console.log('folders:', JSON.stringify(folders, null, 2));
+  console.log('error:', error);
+
+  if (error) {
+    console.error('Failed to fetch categories', error);
+    return [];
+  }
+
+  if (!folders?.length) {
+    console.warn('No folders found in categories/');
+    return [];
+  }
+
+  const results = await Promise.all(
+    folders.map(async (folder) => {
+      const { data: files, error: filesError } = await supabase.storage
+        .from('images')
+        .list(`categories/${folder.name}`);
+
+      if (filesError || !files?.length) {
+        console.error(`No image found for: ${folder.name}`, filesError);
+        return null;
+      }
+
+      const { data: urlData } = supabase.storage
+        .from('images')
+        .getPublicUrl(`categories/${folder.name}/${files[0].name}`);
+
+      return {
+        id: folder.name.toLowerCase(),
+        label: folder.name.charAt(0).toUpperCase() + folder.name.slice(1),
+        image: urlData.publicUrl,
+      };
+    })
+  );
+
+  return results.filter(Boolean) as Category[];
+}
 
 export const TRENDING_OFFERS: Offer[] = [
   {
