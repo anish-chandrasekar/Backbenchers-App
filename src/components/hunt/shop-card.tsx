@@ -21,6 +21,7 @@ export function ShopCard({ shop, center, onPress }: ShopCardProps) {
   const locationHint =
     shop.locations.length > 1 ? locationsLabel(shop.locations.length) : null;
 
+  console.log("card logoUri:", shop.logoUri);
   return (
     <Pressable
       onPress={onPress}

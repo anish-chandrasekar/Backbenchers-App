@@ -10,8 +10,8 @@ import { GradientPill } from '@/components/ui/gradient-pill';
 import type { BrandPalette } from '@/constants/brand';
 import type { HuntShop } from '@/constants/hunt-shops';
 import { BottomTabInset, Spacing } from '@/constants/theme';
-import { useHuntLocation } from '@/hooks/use-hunt-location';
 import { useBrand } from '@/hooks/use-brand';
+import { useHuntLocation } from '@/hooks/use-hunt-location';
 import { useThemedStyles } from '@/hooks/use-themed-styles';
 import { callShop, openShopInMaps, redeemDeal } from '@/utils/shop-actions';
 import { getNearestLocation, locationsLabel } from '@/utils/shop-helpers';
@@ -19,6 +19,7 @@ import { getNearestLocation, locationsLabel } from '@/utils/shop-helpers';
 type ShopDetailScreenProps = {
   shop: HuntShop;
 };
+
 
 export function ShopDetailScreen({ shop }: ShopDetailScreenProps) {
   const insets = useSafeAreaInsets();
@@ -29,7 +30,7 @@ export function ShopDetailScreen({ shop }: ShopDetailScreenProps) {
 
   const nearest = getNearestLocation(shop, center);
   const hasMultiple = shop.locations.length > 1;
-
+  console.log("detail logoUri:", shop.logoUri);
   return (
     <View style={styles.screen}>
       <ShopLocationsModal
@@ -57,7 +58,7 @@ export function ShopDetailScreen({ shop }: ShopDetailScreenProps) {
 
         <View style={styles.content}>
           <View style={styles.nameRow}>
-            <Image source={{ uri: shop.logoUri }} style={styles.logo} contentFit="cover" />
+            <Image source={{ uri: shop.logoUri }} style={[styles.logo, styles.logoFallback]} contentFit="cover" />
             <View style={styles.nameBlock}>
               <Text style={styles.name}>{shop.name}</Text>
               <Text style={styles.category}>{shop.category}</Text>
@@ -125,6 +126,16 @@ export function ShopDetailScreen({ shop }: ShopDetailScreenProps) {
 
 function createStyles(brand: BrandPalette) {
   return {
+    logoFallback: {
+      backgroundColor: brand.purpleLight,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    logoInitial: {
+      fontSize: 22,
+      fontWeight: '700',
+      color: brand.purpleDark,
+    },
     screen: {
       flex: 1,
       backgroundColor: brand.screen,

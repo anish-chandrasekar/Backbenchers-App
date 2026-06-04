@@ -9,14 +9,16 @@ import { useThemedStyles } from '@/hooks/use-themed-styles';
 type HuntHeaderProps = {
   title?: string;
   subtitle?: string;
+  city?: string;
   showMapButton?: boolean;
   showBack?: boolean;
   onBack?: () => void;
 };
 
 export function HuntHeader({
-  title = 'Hunt deals',
+  title = 'Hunt Deals',
   subtitle = 'Student savings near you',
+  city,
   showMapButton = true,
   showBack = false,
   onBack,
@@ -37,7 +39,10 @@ export function HuntHeader({
         ) : null}
         <View style={styles.titles}>
           <Text style={styles.title}>{title}</Text>
-          {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
+
+          <Text style={styles.subtitle}>
+            {city ? `📍 ${city}` : subtitle}
+          </Text>
         </View>
       </View>
       {showMapButton ? (

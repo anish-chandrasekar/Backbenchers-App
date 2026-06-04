@@ -5,7 +5,7 @@ import type { BrandPalette } from '@/constants/brand';
 import { getCategories, type Category } from '@/constants/home-data';
 import { useThemedStyles } from '@/hooks/use-themed-styles';
 
-const PRIORITY = ['food', 'fashion', 'entertainment', 'tech'];
+const PRIORITY = ['food', 'fashion', 'entertainment', 'tech', 'fitness', 'lifestyle', 'careers', ];
 
 function sortCategories(cats: Category[]): Category[] {
   const priority = cats.filter((c) => PRIORITY.includes(c.id));
