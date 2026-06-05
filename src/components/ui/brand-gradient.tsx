@@ -1,5 +1,5 @@
 import { LinearGradient } from 'expo-linear-gradient';
-import { StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
+import { type StyleProp, type ViewStyle } from 'react-native';
 
 import {
   BrandGradientLayout,
@@ -32,14 +32,8 @@ export function BrandGradient({
       colors={[...gradientColors]}
       start={start ?? layout.start}
       end={end ?? layout.end}
-      style={[styles.fill, style]}>
+      style={style}>
       {children}
     </LinearGradient>
   );
 }
-
-const styles = StyleSheet.create({
-  fill: {
-    flex: 1,
-  },
-});

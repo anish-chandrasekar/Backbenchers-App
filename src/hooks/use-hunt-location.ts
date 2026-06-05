@@ -13,7 +13,8 @@ type HuntLocationState = {
 };
 
 export function useHuntLocation(): HuntLocationState {
-  const [center, setCenter] = useState<Coordinates>(DEFAULT_MAP_CENTER);
+  // const [center, setCenter] = useState<Coordinates>(DEFAULT_MAP_CENTER);
+  const [center, setCenter] = useState<Coordinates | null>(null);
   const [city, setCity] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [permissionDenied, setPermissionDenied] = useState(false);

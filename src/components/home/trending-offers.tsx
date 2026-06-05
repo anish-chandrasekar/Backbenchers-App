@@ -15,7 +15,7 @@ export function TrendingOffers() {
   return (
     <View style={styles.section}>
       <Text style={styles.heading}>
-        TRENDING <Text style={styles.headingAccent}>OFFERS</Text>
+        TRENDING <Text style={styles.headingAccent}>OFFERS 🔥</Text>
       </Text>
       <ScrollView
         horizontal

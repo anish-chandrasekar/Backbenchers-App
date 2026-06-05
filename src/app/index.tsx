@@ -11,8 +11,9 @@ import type { BrandPalette } from '@/constants/brand';
 import { BottomTabInset, Spacing } from '@/constants/theme';
 import { useAppTheme } from '@/contexts/app-theme-context';
 import { useThemedStyles } from '@/hooks/use-themed-styles';
+import { Ionicons } from "@expo/vector-icons";
 
-const STUDENT_NAME = 'there';
+const STUDENT_NAME = 'Virat';
 
 export default function HomeScreen() {
   const insets = useSafeAreaInsets();
@@ -29,20 +30,27 @@ export default function HomeScreen() {
           { paddingTop: insets.top + Spacing.three, paddingBottom: bottomPadding },
         ]}
         showsVerticalScrollIndicator={false}>
+        
+        {/* Header container holds both the text and the corner button */}
         <View style={styles.header}>
           <View style={styles.greetingBlock}>
             <Text style={styles.greeting}>
-              Hey <Text style={styles.greetingName}>{STUDENT_NAME}</Text>,{'\n'}ready to save?
+              Hey <Text style={styles.greetingName}>{STUDENT_NAME}</Text>,{"\n"}you’re missing out on these drops 🔥
             </Text>
-            <Text style={styles.subGreeting}>Student deals near campus</Text>
+            <Text style={styles.subGreeting}>Student deals near you! 😍</Text>
           </View>
+
           <Pressable
             onPress={toggleColorScheme}
             accessibilityRole="button"
             accessibilityLabel={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
             style={({ pressed }) => [pressed && styles.avatarPressed]}>
             <BrandGradient variant="card" style={styles.avatar}>
-              <Text style={styles.avatarEmoji}>{isDark ? '🌙' : '🎒'}</Text>
+              <Ionicons
+                name="contrast-outline"
+                size={30} // Slightly reduced to sit nicely aligned alongside two lines of text
+                color={isDark ? "#ffffff" : "#111827"}
+              />
             </BrandGradient>
           </Pressable>
         </View>
@@ -79,7 +87,7 @@ function createStyles(brand: BrandPalette) {
     },
     header: {
       flexDirection: 'row',
-      alignItems: 'flex-start',
+      alignItems: 'flex-start', // Keeps the button perfectly aligned with the top line ("Hey Virat,")
       justifyContent: 'space-between',
       gap: 16,
     },
@@ -103,9 +111,9 @@ function createStyles(brand: BrandPalette) {
       color: brand.gray400,
     },
     avatar: {
-      width: 52,
-      height: 52,
-      borderRadius: 26,
+      width: 48, // Balanced size to look proportionate to the header scale
+      height: 48,
+      borderRadius: 24,
       alignItems: 'center',
       justifyContent: 'center',
       overflow: 'hidden',

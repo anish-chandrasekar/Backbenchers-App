@@ -1,6 +1,10 @@
 import { router } from "expo-router";
 import { useEffect, useMemo, useState } from "react";
-import { Pressable, View } from "react-native";
+import {
+  ActivityIndicator,
+  Pressable,
+  View,
+} from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { HuntHeader } from "@/components/hunt/hunt-header";
@@ -29,8 +33,11 @@ export function HuntMapScreen() {
   const insets = useSafeAreaInsets();
   const styles = useThemedStyles(createStyles);
 
-  const { center, loading, permissionDenied } =
-    useHuntLocation();
+  const {
+    center,
+    loading,
+    permissionDenied,
+  } = useHuntLocation();
 
   const [radiusMeters, setRadiusMeters] =
     useState<number>(RADIUS_OPTIONS[2].meters);
@@ -41,10 +48,13 @@ export function HuntMapScreen() {
   const [shops, setShops] = useState<HuntShop[]>([]);
 
   useEffect(() => {
+    if (!center) return;
     loadShops();
   }, [center, radiusMeters]);
 
   async function loadShops() {
+    if (!center) return;
+
     try {
       const data = await getNearbyShops(
         center.latitude,
@@ -77,6 +87,20 @@ export function HuntMapScreen() {
       ) ?? null
     );
   }, [selectedMarkerId, shopsInRadius]);
+
+  if (!center) {
+    return (
+      <View
+        style={{
+          flex: 1,
+          justifyContent: "center",
+          alignItems: "center",
+        }}
+      >
+        <ActivityIndicator size="large" />
+      </View>
+    );
+  }
 
   return (
     <View style={styles.screen}>

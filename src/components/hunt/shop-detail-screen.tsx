@@ -13,7 +13,7 @@ import { BottomTabInset, Spacing } from '@/constants/theme';
 import { useBrand } from '@/hooks/use-brand';
 import { useHuntLocation } from '@/hooks/use-hunt-location';
 import { useThemedStyles } from '@/hooks/use-themed-styles';
-import { callShop, openShopInMaps, redeemDeal } from '@/utils/shop-actions';
+import { callShop, openShopInMaps } from '@/utils/shop-actions';
 import { getNearestLocation, locationsLabel } from '@/utils/shop-helpers';
 
 type ShopDetailScreenProps = {
@@ -93,12 +93,12 @@ export function ShopDetailScreen({ shop }: ShopDetailScreenProps) {
             </Text>
           ) : null}
 
-          <Pressable
+          {/* <Pressable
             onPress={() => redeemDeal(shop)}
             style={({ pressed }) => [styles.redeemBtn, pressed && styles.redeemPressed]}>
             <SymbolView name="ticket.fill" size={20} tintColor="#FFFFFF" />
             <Text style={styles.redeemText}>Redeem</Text>
-          </Pressable>
+          </Pressable> */}
 
           <View style={styles.actionRow}>
             <Pressable

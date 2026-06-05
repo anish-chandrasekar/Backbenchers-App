@@ -36,6 +36,7 @@ export function HuntScreen() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (!center) return;
     loadShops();
   }, [center]);
 
@@ -134,12 +135,12 @@ export function HuntScreen() {
         )}
         ListEmptyComponent={
           <View style={styles.empty}>
-            <Text style={styles.emptyEmoji}>🔍</Text>
+            <Text style={styles.emptyEmoji}>🚀</Text>
             <Text style={styles.emptyTitle}>
-              No shops found
+              We're just getting started here
             </Text>
             <Text style={styles.emptySubtitle}>
-              Try a different search term.
+              New stores are joining every week. Check back soon or try expanding your search radius.
             </Text>
           </View>
         }

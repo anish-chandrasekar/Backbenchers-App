@@ -39,7 +39,7 @@ export const RADIUS_OPTIONS = [
   { label: "10 km", meters: 10000 },
   { label: "15 km", meters: 15000 },
   { label: "25 km", meters: 25000 },
-  { label: "50 km", meters: 50000 },
+  { label: "50 km", meters: 5000000 },
 ] as const;
 
 export async function getNearbyShops(
