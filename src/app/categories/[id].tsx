@@ -68,7 +68,7 @@ export default function CategoryPage() {
                 styles.card,
                 pressed && styles.cardPressed,
               ]}
-              onPress={() => router.push(`/hunt/${item.vendor_id}`)}>
+              onPress={() => router.push(`/hunt/${item.id}`)}>
 
               {/* Shop Image */}
               <Image
