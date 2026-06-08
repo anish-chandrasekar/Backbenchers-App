@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   Dimensions,
@@ -21,11 +21,15 @@ import { useThemedStyles } from '@/hooks/use-themed-styles';
 
 const CARD_WIDTH = Dimensions.get('window').width - 48;
 const CARD_GAP = 12;
+const AUTO_SCROLL_INTERVAL = 3000;
 
 export function PromoCarousel() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [slides, setSlides] = useState<PromoSlide[]>(PROMO_SLIDES);
   const [loading, setLoading] = useState(true);
+  const scrollRef = useRef<ScrollView>(null);
+  const activeIndexRef = useRef(0);
+  const isUserScrolling = useRef(false);
   const brand = useBrand();
   const styles = useThemedStyles(createStyles);
 
@@ -37,9 +41,33 @@ export function PromoCarousel() {
       .finally(() => setLoading(false));
   }, []);
 
+  // Auto-scroll
+  useEffect(() => {
+    if (slides.length <= 1) return;
+
+    const interval = setInterval(() => {
+      if (isUserScrolling.current) return;
+
+      const next = (activeIndexRef.current + 1) % slides.length;
+      scrollRef.current?.scrollTo({
+        x: next * (CARD_WIDTH + CARD_GAP),
+        animated: true,
+      });
+      activeIndexRef.current = next;
+      setActiveIndex(next);
+    }, AUTO_SCROLL_INTERVAL);
+
+    return () => clearInterval(interval);
+  }, [slides.length]);
+
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
-    const index = Math.round(e.nativeEvent.contentOffset.x / (CARD_WIDTH + CARD_GAP));
-    setActiveIndex(index);
+    const index = Math.round(
+      e.nativeEvent.contentOffset.x / (CARD_WIDTH + CARD_GAP),
+    );
+    if (index !== activeIndexRef.current) {
+      activeIndexRef.current = index;
+      setActiveIndex(index);
+    }
   };
 
   if (loading && slides.length === 0) {
@@ -53,43 +81,50 @@ export function PromoCarousel() {
   return (
     <View style={styles.wrapper}>
       <ScrollView
+        ref={scrollRef}
         horizontal
         showsHorizontalScrollIndicator={false}
         snapToInterval={CARD_WIDTH + CARD_GAP}
         decelerationRate="fast"
         contentContainerStyle={styles.scrollContent}
         onScroll={onScroll}
-        scrollEventThrottle={16}>
+        scrollEventThrottle={16}
+        onScrollBeginDrag={() => { isUserScrolling.current = true; }}
+        onScrollEndDrag={() => { isUserScrolling.current = false; }}
+        onMomentumScrollEnd={onScroll}>
         {slides.map((slide) => (
-          <BrandGradient
+          <Pressable
             key={slide.id}
-            variant={slide.gradient}
-            style={[styles.card, { width: CARD_WIDTH }]}>
-            <View style={styles.pattern}>
-              {['%', '%', '%'].map((char, i) => (
-                <Text key={i} style={styles.patternText}>
-                  {char}
-                </Text>
-              ))}
-            </View>
-            <View style={styles.cardContent}>
-              <Text style={styles.cardTitle}>{slide.title}</Text>
-              <Text style={styles.cardSubtitle}>{slide.subtitle}</Text>
-              <Pressable
-                style={styles.cta}
-                onPress={() => {
-                  if (slide.vendorId) router.push(`/hunt/${slide.vendorId}`);
-                }}>
-                <Text style={styles.ctaText}>{slide.cta}</Text>
-              </Pressable>
-            </View>
-            <Text style={styles.mascot}>🎓</Text>
-          </BrandGradient>
+            style={({ pressed }) => [
+              styles.card,
+              { width: CARD_WIDTH },
+              pressed && styles.cardPressed,
+            ]}
+            onPress={() => {
+              if (slide.vendorId) router.push(`/hunt/${slide.vendorId}`);
+            }}>
+            <BrandGradient variant={slide.gradient} style={styles.gradient}>
+              <View style={styles.pattern}>
+                {['%', '%', '%'].map((char, i) => (
+                  <Text key={i} style={styles.patternText}>{char}</Text>
+                ))}
+              </View>
+              <View style={styles.cardContent}>
+                <Text style={styles.cardTitle}>{slide.title}</Text>
+                <Text style={styles.cardSubtitle}>{slide.subtitle}</Text>
+                <View style={styles.cta}>
+                  <Text style={styles.ctaText}>{slide.cta} →</Text>
+                </View>
+              </View>
+              <Text style={styles.mascot}>🎓</Text>
+            </BrandGradient>
+          </Pressable>
         ))}
       </ScrollView>
+
       <View style={styles.dots}>
-        {slides.map((slide, i) => (
-          <View key={slide.id} style={[styles.dot, i === activeIndex && styles.dotActive]} />
+        {slides.map((_, i) => (
+          <View key={i} style={[styles.dot, i === activeIndex && styles.dotActive]} />
         ))}
       </View>
     </View>
@@ -112,10 +147,23 @@ function createStyles(brand: BrandPalette) {
     },
     card: {
       borderRadius: 24,
+      overflow: 'hidden',  // keep here
+      shadowColor: brand.purple,
+      shadowOffset: { width: 0, height: 6 },
+      shadowOpacity: 0.12,
+      shadowRadius: 16,
+      elevation: 5,
+    },
+    gradient: {
       padding: 22,
       minHeight: 168,
-      overflow: 'hidden',
       justifyContent: 'space-between',
+      borderRadius: 24,        // ← add this
+      overflow: 'hidden',      // ← add this
+    },
+    cardPressed: {
+      opacity: 0.93,
+      transform: [{ scale: 0.98 }],
     },
     pattern: {
       ...StyleSheet.absoluteFill,
