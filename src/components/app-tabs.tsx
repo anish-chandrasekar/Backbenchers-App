@@ -1,20 +1,24 @@
 import { NativeTabs } from 'expo-router/unstable-native-tabs';
+import { useMemo } from 'react';
 
 import { useBrand } from '@/hooks/use-brand';
 
 export default function AppTabs() {
   const brand = useBrand();
 
+  const tabsConfig = useMemo(() => ({
+    backgroundColor: brand.white,
+    indicatorColor: brand.purpleLight,
+    iconColor: brand.gray400,
+    tintColor: brand.purple,
+    labelStyle: {
+      default: { color: brand.gray400 },
+      selected: { color: brand.purple },
+    },
+  }), [brand]);
+
   return (
-    <NativeTabs
-      backgroundColor={brand.white}
-      indicatorColor={brand.purpleLight}
-      iconColor={brand.gray400}
-      tintColor={brand.purple}
-      labelStyle={{
-        default: { color: brand.gray400 },
-        selected: { color: brand.purple },
-      }}>
+    <NativeTabs {...tabsConfig}>
       <NativeTabs.Trigger name="index">
         <NativeTabs.Trigger.Label>Home</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon

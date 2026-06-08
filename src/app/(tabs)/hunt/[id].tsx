@@ -32,6 +32,7 @@ export default function ShopDetailRoute() {
         const promoData = await getPromotionsByVendor(id);
         if (promoData.length > 0) {
           setPromotions(promoData);
+          console.log(promoData)
         } else if (shopData.discountLabel) {
           setPromotions([
             {
@@ -53,7 +54,6 @@ export default function ShopDetailRoute() {
       setPromotionsLoading(false);
     }
   }
-
   if (loading) {
     return (
       <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
@@ -65,7 +65,7 @@ export default function ShopDetailRoute() {
   if (!shop) {
     return <Redirect href="/hunt" />;
   }
-
+  console.log(promotions)
   return (
     <ShopDetailScreen
       shop={shop}

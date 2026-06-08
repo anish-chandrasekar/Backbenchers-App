@@ -8,7 +8,6 @@ import { PromotionTile } from '@/components/hunt/promotion-tile';
 import { RedemptionSheet } from '@/components/hunt/redemption-sheet';
 import { ShopLocationsModal } from '@/components/hunt/shop-locations-modal';
 import { AppIcon } from '@/components/ui/app-icon';
-import { GradientPill } from '@/components/ui/gradient-pill';
 import type { BrandPalette } from '@/constants/brand';
 import type { HuntShop } from '@/constants/hunt-shops';
 import type { Promotion } from '@/constants/promotions';
@@ -33,7 +32,12 @@ export function ShopDetailScreen({ shop, promotions, promotionsLoading }: ShopDe
   const [locationsOpen, setLocationsOpen] = useState(false);
   const [selectedPromotion, setSelectedPromotion] = useState<Promotion | null>(null);
 
-  const nearest = getNearestLocation(shop, center);
+  const nearest = center
+    ? getNearestLocation(shop, center)
+    : {
+        location: shop.locations[0],
+        distanceMeters: 0,
+      };
   const hasMultiple = shop.locations.length > 1;
   const headlineDiscount = promotions[0]?.discountLabel ?? shop.discountLabel;
 
@@ -65,9 +69,9 @@ export function ShopDetailScreen({ shop, promotions, promotionsLoading }: ShopDe
             <Pressable onPress={() => router.back()} style={styles.backFloating}>
               <AppIcon name="chevron.left" size={20} tintColor="#FFFFFF" />
             </Pressable>
-            {headlineDiscount ? (
+            {/* {headlineDiscount ? (
               <GradientPill label={headlineDiscount} variant="card" style={styles.discountPill} />
-            ) : null}
+            ) : null} */}
           </View>
         </View>
 

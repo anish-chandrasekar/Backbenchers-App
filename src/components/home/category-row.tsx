@@ -4,7 +4,7 @@ import { Image, Pressable, Text, View } from 'react-native';
 import type { BrandPalette } from '@/constants/brand';
 import { getCategories, type Category } from '@/constants/home-data';
 import { useThemedStyles } from '@/hooks/use-themed-styles';
-
+import { router } from 'expo-router';
 const PRIORITY = ['food', 'fashion', 'entertainment', 'tech', 'fitness', 'lifestyle', 'careers', ];
 
 function sortCategories(cats: Category[]): Category[] {
@@ -30,7 +30,7 @@ export function CategoryRow() {
     <View style={styles.section}>
       <View style={styles.grid}>
         {visible.map((cat) => (
-          <Pressable key={cat.id} style={styles.item}>
+          <Pressable key={cat.id} style={styles.item} onPress={()=> router.push(`/categories/${cat.label}`)}>
             <View style={styles.imageBox}>
               <Image
                 source={{ uri: cat.image }}

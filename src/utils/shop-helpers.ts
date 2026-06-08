@@ -13,7 +13,7 @@ export function getNearestLocation(
 ): { location: ShopLocation; distanceMeters: number } {
   let nearest = shop.locations[0];
   let min = distanceMeters(from, nearest.coordinate);
-
+  
   for (const location of shop.locations.slice(1)) {
     const d = distanceMeters(from, location.coordinate);
     if (d < min) {

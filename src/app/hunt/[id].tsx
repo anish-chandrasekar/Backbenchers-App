@@ -12,7 +12,7 @@ export default function ShopDetailRoute() {
   const [promotions, setPromotions] = useState<Promotion[]>([]);
   const [loading, setLoading] = useState(true);
   const [promotionsLoading, setPromotionsLoading] = useState(true);
-
+  console.log(id)
   useEffect(() => {
     loadShop();
   }, [id]);

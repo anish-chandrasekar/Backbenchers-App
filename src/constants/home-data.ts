@@ -1,4 +1,3 @@
-import type { BrandGradientKey } from '@/constants/brand';
 import type { PromoSlide } from '@/constants/promotions';
 import { supabase } from '@/utils/supabase';
 
@@ -24,6 +23,14 @@ export type Offer = {
     };
   }[];
 };
+
+export type catShops = {
+  id: string,
+  name: string;
+  dealCount: number;
+  logoUri: string;
+  vendor_id: string;
+}
 
 export const PROMO_SLIDES: PromoSlide[] = [
   {
@@ -54,6 +61,28 @@ export type Category = {
   label: string;
   image: string;
 };
+
+export async function getShopsbyCategory(category: string): Promise<catShops[]> {
+  const { data, error } = await supabase
+    .from('vendors')
+    .select('*')
+    .eq('category', category)
+    .eq('is_active', true);
+
+  if (error) {
+    console.error('Failed to fetch shops', error);
+    return [];
+  }
+
+  return (data ?? []).map((row) => ({
+    id: row.id,
+    vendor_id: row.vendor_id,
+    name: row.name,
+    dealCount: row.deal_count,
+    logoUri: row.logo_url ?? '',
+  }));
+}
+
 
 export async function getCategories(): Promise<Category[]> {
   const { data: folders, error } = await supabase.storage

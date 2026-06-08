@@ -38,6 +38,7 @@ const SF_TO_IONICON: Record<string, keyof typeof Ionicons.glyphMap> = {
   'plus.circle.fill': 'add-circle',
   'clock.arrow.circlepath': 'time-outline',
   'qrcode': 'qr-code-outline',
+  'bolt.fill': 'flash',
 };
 
 export type AppIconName = keyof typeof SF_TO_IONICON;

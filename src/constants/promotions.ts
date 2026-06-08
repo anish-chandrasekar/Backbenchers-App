@@ -31,11 +31,10 @@ export type TrendingOffer = {
 
 export async function getPromotionsByVendor(vendorId: string): Promise<Promotion[]> {
   const { data, error } = await supabase
-    .from('promotions')
+    .from('promos')
     .select('*')
     .eq('vendor_id', vendorId)
     .eq('is_active', true)
-    .order('sort_order', { ascending: true });
 
   if (error) {
     console.error('Failed to fetch promotions', error);
@@ -43,19 +42,14 @@ export async function getPromotionsByVendor(vendorId: string): Promise<Promotion
   }
 
   const now = new Date();
-
+  console.log('promodata ', data);
   return (data ?? [])
-    .filter((row) => {
-      const validFrom = new Date(row.valid_from);
-      const validUntil = row.valid_until ? new Date(row.valid_until) : null;
-      return validFrom <= now && (!validUntil || validUntil >= now);
-    })
     .map((row) => ({
       id: row.id,
       vendorId: row.vendor_id,
       title: row.title,
       description: row.description ?? '',
-      discountLabel: row.discount_label,
+      discountLabel: row.label,
       terms: row.terms ?? '',
       validUntil: row.valid_until,
     }));
@@ -94,31 +88,27 @@ export async function getCarouselSlides(): Promise<PromoSlide[]> {
 
 export async function getTrendingOffers(): Promise<TrendingOffer[]> {
   const { data, error } = await supabase
-    .from('featured_offers')
+    .from('vendors')
     .select('*')
-    .eq('offer_type', 'trending')
+    .eq('trending', true)
     .eq('is_active', true)
-    .order('sort_order', { ascending: true });
+    // .order('sort_order', { ascending: true });
 
   if (error) {
     console.error('Failed to fetch trending offers', error);
     return [];
   }
-
+  console.log(data)
   const now = new Date();
 
   return (data ?? [])
-    .filter((row) => {
-      const validFrom = new Date(row.valid_from);
-      const validUntil = row.valid_until ? new Date(row.valid_until) : null;
-      return validFrom <= now && (!validUntil || validUntil >= now);
-    })
     .map((row) => ({
       id: row.id,
-      name: row.title,
+      name: row.name,
       category: row.category ?? 'Deal',
       discountLabel: row.discount_label ?? '',
-      imageUri: row.image_url ?? '',
-      vendorId: row.vendor_id ?? undefined,
+      imageUri: row.banner_url ?? '',
+      vendorId: row.id ?? undefined,
+      deals: row.deal_count,
     }));
 }
