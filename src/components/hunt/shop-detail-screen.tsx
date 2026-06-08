@@ -1,14 +1,17 @@
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
-import { SymbolView } from 'expo-symbols';
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { PromotionTile } from '@/components/hunt/promotion-tile';
+import { RedemptionSheet } from '@/components/hunt/redemption-sheet';
 import { ShopLocationsModal } from '@/components/hunt/shop-locations-modal';
+import { AppIcon } from '@/components/ui/app-icon';
 import { GradientPill } from '@/components/ui/gradient-pill';
 import type { BrandPalette } from '@/constants/brand';
 import type { HuntShop } from '@/constants/hunt-shops';
+import type { Promotion } from '@/constants/promotions';
 import { BottomTabInset, Spacing } from '@/constants/theme';
 import { useBrand } from '@/hooks/use-brand';
 import { useHuntLocation } from '@/hooks/use-hunt-location';
@@ -18,19 +21,22 @@ import { getNearestLocation, locationsLabel } from '@/utils/shop-helpers';
 
 type ShopDetailScreenProps = {
   shop: HuntShop;
+  promotions: Promotion[];
+  promotionsLoading?: boolean;
 };
 
-
-export function ShopDetailScreen({ shop }: ShopDetailScreenProps) {
+export function ShopDetailScreen({ shop, promotions, promotionsLoading }: ShopDetailScreenProps) {
   const insets = useSafeAreaInsets();
   const brand = useBrand();
   const styles = useThemedStyles(createStyles);
   const { center } = useHuntLocation();
   const [locationsOpen, setLocationsOpen] = useState(false);
+  const [selectedPromotion, setSelectedPromotion] = useState<Promotion | null>(null);
 
   const nearest = getNearestLocation(shop, center);
   const hasMultiple = shop.locations.length > 1;
-  console.log("detail logoUri:", shop.logoUri);
+  const headlineDiscount = promotions[0]?.discountLabel ?? shop.discountLabel;
+
   return (
     <View style={styles.screen}>
       <ShopLocationsModal
@@ -38,6 +44,13 @@ export function ShopDetailScreen({ shop }: ShopDetailScreenProps) {
         visible={locationsOpen}
         onClose={() => setLocationsOpen(false)}
         userCenter={center}
+      />
+
+      <RedemptionSheet
+        visible={selectedPromotion !== null}
+        shop={shop}
+        promotion={selectedPromotion}
+        onClose={() => setSelectedPromotion(null)}
       />
 
       <ScrollView
@@ -50,15 +63,21 @@ export function ShopDetailScreen({ shop }: ShopDetailScreenProps) {
           <View style={styles.heroOverlay} />
           <View style={[styles.heroHeader, { paddingTop: insets.top + Spacing.two }]}>
             <Pressable onPress={() => router.back()} style={styles.backFloating}>
-              <SymbolView name="chevron.left" size={20} tintColor="#FFFFFF" />
+              <AppIcon name="chevron.left" size={20} tintColor="#FFFFFF" />
             </Pressable>
-            <GradientPill label={shop.discountLabel} variant="card" style={styles.discountPill} />
+            {headlineDiscount ? (
+              <GradientPill label={headlineDiscount} variant="card" style={styles.discountPill} />
+            ) : null}
           </View>
         </View>
 
         <View style={styles.content}>
           <View style={styles.nameRow}>
-            <Image source={{ uri: shop.logoUri }} style={[styles.logo, styles.logoFallback]} contentFit="cover" />
+            <Image
+              source={{ uri: shop.logoUri }}
+              style={[styles.logo, styles.logoFallback]}
+              contentFit="cover"
+            />
             <View style={styles.nameBlock}>
               <Text style={styles.name}>{shop.name}</Text>
               <Text style={styles.category}>{shop.category}</Text>
@@ -69,7 +88,7 @@ export function ShopDetailScreen({ shop }: ShopDetailScreenProps) {
             onPress={() => setLocationsOpen(true)}
             style={({ pressed }) => [styles.locationsBtn, pressed && styles.locationsPressed]}>
             <View style={styles.locationsIcon}>
-              <SymbolView name="mappin.and.ellipse" size={20} tintColor={brand.purple} />
+              <AppIcon name="mappin.and.ellipse" size={20} tintColor={brand.purple} />
             </View>
             <View style={styles.locationsText}>
               <Text style={styles.locationsTitle}>
@@ -79,34 +98,45 @@ export function ShopDetailScreen({ shop }: ShopDetailScreenProps) {
                 {nearest.location.label} · {nearest.location.address}
               </Text>
             </View>
-            <SymbolView name="chevron.right" size={14} tintColor={brand.gray400} />
+            <AppIcon name="chevron.right" size={14} tintColor={brand.gray400} />
           </Pressable>
 
-          <View style={styles.section}>
-            <Text style={styles.sectionTitle}>About this deal</Text>
-            <Text style={styles.details}>{shop.details}</Text>
-          </View>
-
-          {shop.dealCount > 1 ? (
-            <Text style={styles.moreDeals}>
-              +{shop.dealCount - 1} more {shop.dealCount - 1 === 1 ? 'deal' : 'deals'} at this shop
-            </Text>
+          {shop.details ? (
+            <View style={styles.section}>
+              <Text style={styles.sectionTitle}>About</Text>
+              <Text style={styles.details}>{shop.details}</Text>
+            </View>
           ) : null}
 
-          {/* <Pressable
-            onPress={() => redeemDeal(shop)}
-            style={({ pressed }) => [styles.redeemBtn, pressed && styles.redeemPressed]}>
-            <SymbolView name="ticket.fill" size={20} tintColor="#FFFFFF" />
-            <Text style={styles.redeemText}>Redeem</Text>
-          </Pressable> */}
+          <View style={styles.section}>
+            <Text style={styles.sectionTitle}>
+              {promotions.length > 1 ? `${promotions.length} offers` : 'Offers'}
+            </Text>
+            {promotionsLoading ? (
+              <ActivityIndicator color={brand.purple} style={styles.promoLoader} />
+            ) : promotions.length > 0 ? (
+              <View style={styles.promoList}>
+                {promotions.map((promotion) => (
+                  <PromotionTile
+                    key={promotion.id}
+                    promotion={promotion}
+                    onClaim={setSelectedPromotion}
+                  />
+                ))}
+              </View>
+            ) : (
+              <View style={styles.emptyPromos}>
+                <AppIcon name="ticket.fill" size={24} tintColor={brand.gray400} />
+                <Text style={styles.emptyText}>No active offers right now. Check back soon!</Text>
+              </View>
+            )}
+          </View>
 
           <View style={styles.actionRow}>
             <Pressable
-              onPress={() =>
-                hasMultiple ? setLocationsOpen(true) : openShopInMaps(shop)
-              }
+              onPress={() => (hasMultiple ? setLocationsOpen(true) : openShopInMaps(shop))}
               style={({ pressed }) => [styles.actionBtn, pressed && styles.actionPressed]}>
-              <SymbolView name="map.fill" size={20} tintColor={brand.purple} />
+              <AppIcon name="map.fill" size={20} tintColor={brand.purple} />
               <Text style={styles.actionText}>
                 {hasMultiple ? 'View locations' : 'View in maps'}
               </Text>
@@ -114,7 +144,7 @@ export function ShopDetailScreen({ shop }: ShopDetailScreenProps) {
             <Pressable
               onPress={() => callShop(shop)}
               style={({ pressed }) => [styles.actionBtn, pressed && styles.actionPressed]}>
-              <SymbolView name="phone.fill" size={20} tintColor={brand.purple} />
+              <AppIcon name="phone.fill" size={20} tintColor={brand.purple} />
               <Text style={styles.actionText}>Call</Text>
             </Pressable>
           </View>
@@ -130,11 +160,6 @@ function createStyles(brand: BrandPalette) {
       backgroundColor: brand.purpleLight,
       alignItems: 'center',
       justifyContent: 'center',
-    },
-    logoInitial: {
-      fontSize: 22,
-      fontWeight: '700',
-      color: brand.purpleDark,
     },
     screen: {
       flex: 1,
@@ -246,7 +271,7 @@ function createStyles(brand: BrandPalette) {
       color: brand.gray600,
     },
     section: {
-      gap: 8,
+      gap: 10,
     },
     sectionTitle: {
       fontSize: 16,
@@ -259,28 +284,25 @@ function createStyles(brand: BrandPalette) {
       color: brand.gray600,
       lineHeight: 22,
     },
-    moreDeals: {
-      fontSize: 13,
-      fontWeight: '600',
-      color: brand.purpleMuted,
+    promoList: {
+      gap: 12,
     },
-    redeemBtn: {
-      flexDirection: 'row',
+    promoLoader: {
+      paddingVertical: 20,
+    },
+    emptyPromos: {
       alignItems: 'center',
-      justifyContent: 'center',
-      gap: 10,
-      backgroundColor: brand.magenta,
-      paddingVertical: 16,
+      gap: 8,
+      paddingVertical: 24,
+      backgroundColor: brand.purpleSoft,
       borderRadius: 16,
-      marginTop: 4,
     },
-    redeemPressed: {
-      opacity: 0.9,
-    },
-    redeemText: {
-      fontSize: 20,
-      fontWeight: '700',
-      color: '#FFFFFF',
+    emptyText: {
+      fontSize: 14,
+      fontWeight: '500',
+      color: brand.gray400,
+      textAlign: 'center',
+      paddingHorizontal: 20,
     },
     actionRow: {
       flexDirection: 'row',

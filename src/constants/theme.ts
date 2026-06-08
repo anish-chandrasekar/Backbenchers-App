@@ -63,5 +63,8 @@ export const Spacing = {
   six: 64,
 } as const;
 
-export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
+/** Matches native iOS tab bar content height (safe area added separately in screens). */
+export const TabBarHeight = 49;
+
+export const BottomTabInset = Platform.select({ ios: 50, android: TabBarHeight + 20 }) ?? 0;
 export const MaxContentWidth = 800;

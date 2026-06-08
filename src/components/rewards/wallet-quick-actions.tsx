@@ -1,4 +1,4 @@
-import { SymbolView } from 'expo-symbols';
+import { AppIcon } from '@/components/ui/app-icon';
 import { Pressable, Text, View } from 'react-native';
 
 import type { BrandPalette } from '@/constants/brand';
@@ -28,7 +28,7 @@ export function WalletQuickActions({ actions }: WalletQuickActionsProps) {
           onPress={action.onPress}
           style={({ pressed }) => [styles.item, pressed && styles.pressed]}>
           <View style={styles.iconCircle}>
-            <SymbolView name={action.icon} size={22} tintColor={brand.purple} />
+            <AppIcon name={action.icon} size={22} tintColor={brand.purple} />
           </View>
           <Text style={styles.label}>{action.label}</Text>
         </Pressable>

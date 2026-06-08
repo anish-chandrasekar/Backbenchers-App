@@ -1,19 +1,23 @@
 import { router } from 'expo-router';
-import { SymbolView } from 'expo-symbols';
 import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ProfileMenuRow } from '@/components/profile/profile-menu-row';
+import { AppIcon } from '@/components/ui/app-icon';
 import { BrandGradient } from '@/components/ui/brand-gradient';
 import { SectionCard } from '@/components/ui/section-card';
 import type { BrandPalette } from '@/constants/brand';
 import { MOCK_PROFILE, PROFILE_MENU } from '@/constants/profile';
 import { formatBp } from '@/constants/rewards';
 import { BottomTabInset, Spacing } from '@/constants/theme';
+import { useAuth } from '@/contexts/auth-context';
 import { useBrand } from '@/hooks/use-brand';
 import { useThemedStyles } from '@/hooks/use-themed-styles';
 
-function handleMenuPress(id: string) {
+function handleMenuPress(
+  id: string,
+  signOut: () => Promise<void>,
+) {
   switch (id) {
     case 'rewards':
       router.push('/rewards');
@@ -24,7 +28,13 @@ function handleMenuPress(id: string) {
     case 'logout':
       Alert.alert('Log out', 'Are you sure you want to log out?', [
         { text: 'Cancel', style: 'cancel' },
-        { text: 'Log out', style: 'destructive' },
+        {
+          text: 'Log out',
+          style: 'destructive',
+          onPress: () => {
+            signOut().then(() => router.replace('/auth/login'));
+          },
+        },
       ]);
       return;
     default:
@@ -36,8 +46,39 @@ export function ProfileScreen() {
   const insets = useSafeAreaInsets();
   const brand = useBrand();
   const styles = useThemedStyles(createStyles);
-  const profile = MOCK_PROFILE;
-  const initials = profile.name
+  const { session, profile, loading, signOut } = useAuth();
+
+  if (!loading && !session) {
+    return (
+      <View style={[styles.screen, styles.authGate]}>
+        <Text style={styles.gateTitle}>Sign in to your account</Text>
+        <Text style={styles.gateSubtitle}>
+          Access your student profile, saved deals, and BP balance
+        </Text>
+        <Pressable
+          onPress={() => router.push('/auth/login')}
+          style={({ pressed }) => [styles.gateBtn, pressed && styles.gateBtnPressed]}>
+          <Text style={styles.gateBtnText}>Sign in</Text>
+        </Pressable>
+        <Pressable onPress={() => router.push('/auth/signup')}>
+          <Text style={styles.gateLink}>Create account</Text>
+        </Pressable>
+      </View>
+    );
+  }
+
+  const display = profile ?? {
+    fullName: MOCK_PROFILE.name,
+    email: MOCK_PROFILE.email,
+    campus: MOCK_PROFILE.campus,
+    studentId: MOCK_PROFILE.studentId,
+    year: MOCK_PROFILE.year,
+    verified: MOCK_PROFILE.verified,
+    dealsSaved: MOCK_PROFILE.dealsSaved,
+    bpBalance: MOCK_PROFILE.bpBalance,
+  };
+
+  const initials = display.fullName
     .split(' ')
     .map((n) => n[0])
     .join('')
@@ -55,69 +96,66 @@ export function ProfileScreen() {
             paddingBottom: insets.bottom + BottomTabInset + Spacing.four,
           },
         ]}>
-        <View style={styles.header}>
-          {/* <Text style={styles.eyebrow}>Account</Text> */}
-          {/* <Pressable style={styles.settingsBtn}>
-            <SymbolView name="gearshape.fill" size={20} tintColor={brand.gray600} />
-          </Pressable> */}
-        </View>
-
         <View style={styles.profileHero}>
           <BrandGradient variant="soft" style={styles.avatarRing}>
             <View style={styles.avatar}>
               <Text style={styles.initials}>{initials}</Text>
             </View>
           </BrandGradient>
-          <Text style={styles.name}>{profile.name}</Text>
-          <Text style={styles.email}>{profile.email}</Text>
+          <Text style={styles.name}>{display.fullName}</Text>
+          <Text style={styles.email}>{display.email}</Text>
           <View style={styles.metaRow}>
-            <View style={styles.campusPill}>
-              <SymbolView name="building.2.fill" size={12} tintColor={brand.purple} />
-              <Text style={styles.campusText}>{profile.campus}</Text>
-            </View>
-            {profile.verified ? (
+            {display.campus ? (
+              <View style={styles.campusPill}>
+                <AppIcon name="building.2.fill" size={12} tintColor={brand.purple} />
+                <Text style={styles.campusText}>{display.campus}</Text>
+              </View>
+            ) : null}
+            {display.verified ? (
               <View style={styles.verifiedPill}>
-                <SymbolView name="checkmark.seal.fill" size={12} tintColor={brand.magenta} />
+                <AppIcon name="checkmark.seal.fill" size={12} tintColor={brand.magenta} />
                 <Text style={styles.verifiedText}>Verified student</Text>
               </View>
             ) : null}
           </View>
-          <Text style={styles.year}>{profile.year}</Text>
+          {display.year ? <Text style={styles.year}>{display.year}</Text> : null}
         </View>
 
         <View style={styles.statsRow}>
           <Pressable
             onPress={() => router.push('/hunt')}
             style={({ pressed }) => [styles.statCard, pressed && styles.statPressed]}>
-            <Text style={styles.statValue}>{profile.dealsSaved}</Text>
+            <Text style={styles.statValue}>{display.dealsSaved}</Text>
             <Text style={styles.statLabel}>Deals saved</Text>
           </Pressable>
           <Pressable
             onPress={() => router.push('/rewards')}
             style={({ pressed }) => [styles.statCard, pressed && styles.statPressed]}>
             <Text style={[styles.statValue, styles.statValueAccent]}>
-              {formatBp(profile.bpBalance)}
+              {formatBp(display.bpBalance)}
             </Text>
             <Text style={styles.statLabel}>BP balance</Text>
           </Pressable>
         </View>
 
-        <SectionCard title="Student ID" subtitle="Show at partner stores">
-          <View style={styles.idCard}>
-            <View style={styles.idLeft}>
-              <Text style={styles.idLabel}>ID number</Text>
-              <Text style={styles.idValue}>{profile.studentId}</Text>
+        {display.studentId ? (
+          <SectionCard title="Student ID" subtitle="Show at partner stores">
+            <View style={styles.idCard}>
+              <View style={styles.idLeft}>
+                <Text style={styles.idLabel}>ID number</Text>
+                <Text style={styles.idValue}>{display.studentId}</Text>
+              </View>
+              <Pressable
+                onPress={() => Alert.alert('Student ID', display.studentId)}
+                style={styles.idCopy}>
+                <AppIcon name="doc.on.doc" size={18} tintColor={brand.purple} />
+              </Pressable>
             </View>
-            <Pressable
-              onPress={() => Alert.alert('Student ID', profile.studentId)}
-              style={styles.idCopy}>
-              <SymbolView name="doc.on.doc" size={18} tintColor={brand.purple} />
-            </Pressable>
-          </View>
-          <Text style={styles.idHint}>
-            Verified students unlock exclusive campus discounts when redeeming.
-          </Text>
-        </SectionCard>
+            <Text style={styles.idHint}>
+              Verified students unlock exclusive campus discounts when claiming offers.
+            </Text>
+          </SectionCard>
+        ) : null}
 
         <SectionCard noHeader>
           {PROFILE_MENU.map((item, index) => (
@@ -125,7 +163,7 @@ export function ProfileScreen() {
               key={item.id}
               item={item}
               isLast={index === PROFILE_MENU.length - 1}
-              onPress={() => handleMenuPress(item.id)}
+              onPress={() => handleMenuPress(item.id, signOut)}
             />
           ))}
         </SectionCard>
@@ -142,30 +180,51 @@ function createStyles(brand: BrandPalette) {
       flex: 1,
       backgroundColor: brand.screen,
     },
+    authGate: {
+      alignItems: 'center',
+      justifyContent: 'center',
+      paddingHorizontal: Spacing.three,
+      gap: 12,
+    },
+    gateTitle: {
+      fontSize: 24,
+      fontWeight: '800',
+      color: brand.gray900,
+      textAlign: 'center',
+    },
+    gateSubtitle: {
+      fontSize: 15,
+      fontWeight: '500',
+      color: brand.gray400,
+      textAlign: 'center',
+      lineHeight: 22,
+      marginBottom: 8,
+    },
+    gateBtn: {
+      backgroundColor: brand.magenta,
+      paddingHorizontal: 32,
+      paddingVertical: 14,
+      borderRadius: 14,
+      width: '100%',
+      alignItems: 'center',
+    },
+    gateBtnPressed: {
+      opacity: 0.9,
+    },
+    gateBtnText: {
+      fontSize: 16,
+      fontWeight: '700',
+      color: '#FFFFFF',
+    },
+    gateLink: {
+      fontSize: 14,
+      fontWeight: '600',
+      color: brand.purple,
+      marginTop: 4,
+    },
     content: {
       paddingHorizontal: Spacing.three,
       gap: 16,
-    },
-    header: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-    },
-    eyebrow: {
-      fontSize: 26,
-      fontWeight: '800',
-      color: brand.gray900,
-      letterSpacing: -0.5,
-    },
-    settingsBtn: {
-      width: 40,
-      height: 40,
-      borderRadius: 20,
-      backgroundColor: brand.white,
-      alignItems: 'center',
-      justifyContent: 'center',
-      borderWidth: 1,
-      borderColor: brand.gray100,
     },
     profileHero: {
       alignItems: 'center',

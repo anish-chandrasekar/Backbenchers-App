@@ -10,15 +10,16 @@ import { BrandGradient } from '@/components/ui/brand-gradient';
 import type { BrandPalette } from '@/constants/brand';
 import { BottomTabInset, Spacing } from '@/constants/theme';
 import { useAppTheme } from '@/contexts/app-theme-context';
+import { useAuth } from '@/contexts/auth-context';
 import { useThemedStyles } from '@/hooks/use-themed-styles';
 import { Ionicons } from "@expo/vector-icons";
-
-const STUDENT_NAME = 'Virat';
 
 export default function HomeScreen() {
   const insets = useSafeAreaInsets();
   const { toggleColorScheme, isDark } = useAppTheme();
+  const { profile } = useAuth();
   const styles = useThemedStyles(createStyles);
+  const studentName = profile?.fullName?.split(' ')[0] ?? 'there';
   const bottomPadding = insets.bottom + BottomTabInset + Spacing.three;
 
   return (
@@ -35,7 +36,7 @@ export default function HomeScreen() {
         <View style={styles.header}>
           <View style={styles.greetingBlock}>
             <Text style={styles.greeting}>
-              Hey <Text style={styles.greetingName}>{STUDENT_NAME}</Text>,{"\n"}you’re missing out on these drops 🔥
+              Hey <Text style={styles.greetingName}>{studentName}</Text>,{"\n"}you’re missing out on these drops 🔥
             </Text>
             <Text style={styles.subGreeting}>Student deals near you! 😍</Text>
           </View>

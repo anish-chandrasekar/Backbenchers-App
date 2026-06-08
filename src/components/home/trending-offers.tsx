@@ -1,49 +1,76 @@
 import { Image } from 'expo-image';
-import { SymbolView } from 'expo-symbols';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { router } from 'expo-router';
+import { useEffect, useState } from 'react';
+import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-native';
 
+import { AppIcon } from '@/components/ui/app-icon';
 import { BrandGradient } from '@/components/ui/brand-gradient';
 import type { BrandPalette } from '@/constants/brand';
 import { TRENDING_OFFERS } from '@/constants/home-data';
+import { getTrendingOffers, type TrendingOffer } from '@/constants/promotions';
 import { useBrand } from '@/hooks/use-brand';
 import { useThemedStyles } from '@/hooks/use-themed-styles';
 
 export function TrendingOffers() {
   const brand = useBrand();
   const styles = useThemedStyles(createStyles);
+  const [offers, setOffers] = useState<TrendingOffer[]>(
+    TRENDING_OFFERS.map((o) => ({
+      id: o.id,
+      name: o.name,
+      category: o.category,
+      discountLabel: o.discountLabel,
+      imageUri: o.imageUri,
+    })),
+  );
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    getTrendingOffers()
+      .then((data) => {
+        if (data.length > 0) setOffers(data);
+      })
+      .finally(() => setLoading(false));
+  }, []);
 
   return (
     <View style={styles.section}>
       <Text style={styles.heading}>
         TRENDING <Text style={styles.headingAccent}>OFFERS 🔥</Text>
       </Text>
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={styles.scroll}>
-        {TRENDING_OFFERS.map((offer) => (
-          <Pressable key={offer.id} style={styles.card}>
-            <View style={styles.imageWrap}>
-              <Image source={{ uri: offer.imageUri }} style={styles.image} contentFit="cover" />
-              {offer.locations ? (
-                <Text style={styles.badgeText}>
-                  {/* {offer.locations.length} {offer.locations.length === 1 ? 'location' : 'locations'} */}
-                </Text>
-              ) : null}
-              <Pressable style={styles.favorite}>
-                <SymbolView name="heart" size={18} tintColor={brand.gray900} />
-              </Pressable>
-              <BrandGradient variant="card" style={styles.discountBadge}>
-                <Text style={styles.discountText}>{offer.discountLabel}</Text>
-              </BrandGradient>
-            </View>
-            <View style={styles.footer}>
-              <Text style={styles.category}>{offer.category}</Text>
-              <Text style={styles.name}>{offer.name}</Text>
-            </View>
-          </Pressable>
-        ))}
-      </ScrollView>
+      {loading && offers.length === 0 ? (
+        <ActivityIndicator color={brand.purple} style={styles.loader} />
+      ) : (
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.scroll}>
+          {offers.map((offer) => (
+            <Pressable
+              key={offer.id}
+              style={styles.card}
+              onPress={() => {
+                if (offer.vendorId) router.push(`/hunt/${offer.vendorId}`);
+              }}>
+              <View style={styles.imageWrap}>
+                <Image source={{ uri: offer.imageUri }} style={styles.image} contentFit="cover" />
+                <Pressable style={styles.favorite}>
+                  <AppIcon name="heart" size={18} tintColor={brand.gray900} />
+                </Pressable>
+                {offer.discountLabel ? (
+                  <BrandGradient variant="card" style={styles.discountBadge}>
+                    <Text style={styles.discountText}>{offer.discountLabel}</Text>
+                  </BrandGradient>
+                ) : null}
+              </View>
+              <View style={styles.footer}>
+                <Text style={styles.category}>{offer.category}</Text>
+                <Text style={styles.name}>{offer.name}</Text>
+              </View>
+            </Pressable>
+          ))}
+        </ScrollView>
+      )}
     </View>
   );
 }
@@ -52,6 +79,9 @@ function createStyles(brand: BrandPalette) {
   return {
     section: {
       gap: 16,
+    },
+    loader: {
+      paddingVertical: 40,
     },
     heading: {
       fontSize: 22,
@@ -86,20 +116,6 @@ function createStyles(brand: BrandPalette) {
     image: {
       width: '100%',
       height: '100%',
-    },
-    badge: {
-      position: 'absolute',
-      top: 12,
-      left: 12,
-      backgroundColor: brand.white,
-      paddingHorizontal: 10,
-      paddingVertical: 5,
-      borderRadius: 999,
-    },
-    badgeText: {
-      fontSize: 11,
-      fontWeight: '600',
-      color: brand.gray600,
     },
     favorite: {
       position: 'absolute',

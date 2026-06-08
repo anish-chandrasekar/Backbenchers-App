@@ -1,5 +1,7 @@
-import { useState } from 'react';
+import { router } from 'expo-router';
+import { useEffect, useState } from 'react';
 import {
+  ActivityIndicator,
   Dimensions,
   NativeScrollEvent,
   NativeSyntheticEvent,
@@ -13,6 +15,8 @@ import {
 import { BrandGradient } from '@/components/ui/brand-gradient';
 import type { BrandPalette } from '@/constants/brand';
 import { PROMO_SLIDES } from '@/constants/home-data';
+import { getCarouselSlides, type PromoSlide } from '@/constants/promotions';
+import { useBrand } from '@/hooks/use-brand';
 import { useThemedStyles } from '@/hooks/use-themed-styles';
 
 const CARD_WIDTH = Dimensions.get('window').width - 48;
@@ -20,12 +24,31 @@ const CARD_GAP = 12;
 
 export function PromoCarousel() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [slides, setSlides] = useState<PromoSlide[]>(PROMO_SLIDES);
+  const [loading, setLoading] = useState(true);
+  const brand = useBrand();
   const styles = useThemedStyles(createStyles);
+
+  useEffect(() => {
+    getCarouselSlides()
+      .then((data) => {
+        if (data.length > 0) setSlides(data);
+      })
+      .finally(() => setLoading(false));
+  }, []);
 
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     const index = Math.round(e.nativeEvent.contentOffset.x / (CARD_WIDTH + CARD_GAP));
     setActiveIndex(index);
   };
+
+  if (loading && slides.length === 0) {
+    return (
+      <View style={styles.loader}>
+        <ActivityIndicator color={brand.purple} />
+      </View>
+    );
+  }
 
   return (
     <View style={styles.wrapper}>
@@ -37,7 +60,7 @@ export function PromoCarousel() {
         contentContainerStyle={styles.scrollContent}
         onScroll={onScroll}
         scrollEventThrottle={16}>
-        {PROMO_SLIDES.map((slide) => (
+        {slides.map((slide) => (
           <BrandGradient
             key={slide.id}
             variant={slide.gradient}
@@ -52,7 +75,11 @@ export function PromoCarousel() {
             <View style={styles.cardContent}>
               <Text style={styles.cardTitle}>{slide.title}</Text>
               <Text style={styles.cardSubtitle}>{slide.subtitle}</Text>
-              <Pressable style={styles.cta}>
+              <Pressable
+                style={styles.cta}
+                onPress={() => {
+                  if (slide.vendorId) router.push(`/hunt/${slide.vendorId}`);
+                }}>
                 <Text style={styles.ctaText}>{slide.cta}</Text>
               </Pressable>
             </View>
@@ -61,7 +88,7 @@ export function PromoCarousel() {
         ))}
       </ScrollView>
       <View style={styles.dots}>
-        {PROMO_SLIDES.map((slide, i) => (
+        {slides.map((slide, i) => (
           <View key={slide.id} style={[styles.dot, i === activeIndex && styles.dotActive]} />
         ))}
       </View>
@@ -73,6 +100,11 @@ function createStyles(brand: BrandPalette) {
   return {
     wrapper: {
       gap: 12,
+    },
+    loader: {
+      height: 168,
+      alignItems: 'center',
+      justifyContent: 'center',
     },
     scrollContent: {
       gap: CARD_GAP,

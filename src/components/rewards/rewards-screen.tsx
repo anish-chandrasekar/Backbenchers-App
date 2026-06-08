@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { SymbolView } from 'expo-symbols';
+import { AppIcon } from '@/components/ui/app-icon';
 import { Alert, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -189,7 +189,7 @@ export function RewardsScreen() {
         </SectionCard>
 
         <View style={styles.disclaimer}>
-          <SymbolView name="lock.fill" size={14} tintColor={brand.gray400} />
+          <AppIcon name="lock.fill" size={14} tintColor={brand.gray400} />
           <Text style={styles.disclaimerText}>
             Secured for verified students · 1 BP = ₹0.30 · Points don&apos;t expire while active
           </Text>

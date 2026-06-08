@@ -1,13 +1,8 @@
 import type { BrandGradientKey } from '@/constants/brand';
+import type { PromoSlide } from '@/constants/promotions';
 import { supabase } from '@/utils/supabase';
 
-export type PromoSlide = {
-  id: string;
-  title: string;
-  subtitle: string;
-  cta: string;
-  gradient: BrandGradientKey;
-};
+export type { PromoSlide };
 
 export type Offer = {
   id: string;
@@ -53,7 +48,7 @@ export const PROMO_SLIDES: PromoSlide[] = [
     gradient: 'banner',
   },
 ];
-console.log()
+
 export type Category = {
   id: string;
   label: string;

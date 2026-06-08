@@ -1,4 +1,4 @@
-import { SymbolView } from 'expo-symbols';
+import { AppIcon } from '@/components/ui/app-icon';
 import {
   Modal,
   Pressable,
@@ -50,7 +50,7 @@ export function ShopLocationsModal({
               </Text>
             </View>
             <Pressable onPress={onClose} hitSlop={12} style={styles.closeBtn}>
-              <SymbolView name="xmark" size={16} tintColor={brand.gray600} />
+              <AppIcon name="xmark" size={16} tintColor={brand.gray600} />
             </Pressable>
           </View>
 
@@ -72,14 +72,14 @@ export function ShopLocationsModal({
                     openShopLocationInMaps(shop, location);
                   }}>
                   <View style={styles.pin}>
-                    <SymbolView name="mappin.circle.fill" size={28} tintColor={brand.purple} />
+                    <AppIcon name="mappin.circle.fill" size={28} tintColor={brand.purple} />
                   </View>
                   <View style={styles.rowBody}>
                     <Text style={styles.rowLabel}>{location.label}</Text>
                     <Text style={styles.rowAddress}>{location.address}</Text>
                     {distance ? <Text style={styles.rowDistance}>{distance} away</Text> : null}
                   </View>
-                  <SymbolView name="chevron.right" size={14} tintColor={brand.gray400} />
+                  <AppIcon name="chevron.right" size={14} tintColor={brand.gray400} />
                 </Pressable>
               );
             })}

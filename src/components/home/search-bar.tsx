@@ -1,4 +1,4 @@
-import { SymbolView } from 'expo-symbols';
+import { AppIcon } from '@/components/ui/app-icon';
 import { Pressable, StyleSheet, Text } from 'react-native';
 
 import type { BrandPalette } from '@/constants/brand';
@@ -17,7 +17,7 @@ export function SearchBar({ onPress }: SearchBarProps) {
     <Pressable
       onPress={onPress}
       style={({ pressed }) => [styles.container, pressed && styles.pressed]}>
-      <SymbolView name="magnifyingglass" size={18} tintColor={brand.gray400} />
+      <AppIcon name="magnifyingglass" size={18} tintColor={brand.gray400} />
       <Text style={styles.placeholder}>Search deals, cafes, gyms…</Text>
     </Pressable>
   );

@@ -1,4 +1,4 @@
-import { SymbolView } from 'expo-symbols';
+import { AppIcon } from '@/components/ui/app-icon';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import type { BrandPalette } from '@/constants/brand';
@@ -26,7 +26,7 @@ export function ProfileMenuRow({ item, onPress, isLast }: ProfileMenuRowProps) {
         pressed && styles.pressed,
       ]}>
       <View style={[styles.iconWrap, item.destructive && styles.iconDestructive]}>
-        <SymbolView name={item.icon} size={18} tintColor={tint} />
+        <AppIcon name={item.icon} size={18} tintColor={tint} />
       </View>
       <View style={styles.body}>
         <Text style={[styles.label, item.destructive && styles.labelDestructive]}>
@@ -35,7 +35,7 @@ export function ProfileMenuRow({ item, onPress, isLast }: ProfileMenuRowProps) {
         {item.subtitle ? <Text style={styles.subtitle}>{item.subtitle}</Text> : null}
       </View>
       {!item.destructive ? (
-        <SymbolView name="chevron.right" size={13} tintColor={brand.gray400} />
+        <AppIcon name="chevron.right" size={13} tintColor={brand.gray400} />
       ) : null}
     </Pressable>
   );

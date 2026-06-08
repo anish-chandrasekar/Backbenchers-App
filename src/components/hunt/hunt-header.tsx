@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { SymbolView } from 'expo-symbols';
+import { AppIcon } from '@/components/ui/app-icon';
 import { Pressable, Text, View } from 'react-native';
 
 import type { BrandPalette } from '@/constants/brand';
@@ -34,7 +34,7 @@ export function HuntHeader({
             onPress={onBack ?? (() => router.back())}
             style={styles.backBtn}
             hitSlop={8}>
-            <SymbolView name="chevron.left" size={20} tintColor={brand.gray900} />
+            <AppIcon name="chevron.left" size={20} tintColor={brand.gray900} />
           </Pressable>
         ) : null}
         <View style={styles.titles}>
@@ -49,7 +49,7 @@ export function HuntHeader({
         <Pressable
           onPress={() => router.push('/hunt/map')}
           style={({ pressed }) => [styles.mapBtn, pressed && styles.mapBtnPressed]}>
-          <SymbolView name="map.fill" size={20} tintColor={brand.purple} />
+          <AppIcon name="map.fill" size={20} tintColor={brand.purple} />
           <Text style={styles.mapBtnText}>Map</Text>
         </Pressable>
       ) : null}

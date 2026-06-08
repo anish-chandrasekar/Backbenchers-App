@@ -1,4 +1,4 @@
-import { SymbolView } from 'expo-symbols';
+import { AppIcon } from '@/components/ui/app-icon';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import type { BrandPalette } from '@/constants/brand';
@@ -26,7 +26,7 @@ export function EarnCard({ item, onPress, isLast }: EarnCardProps) {
         pressed && styles.pressed,
       ]}>
       <View style={styles.iconWrap}>
-        <SymbolView name={item.icon} size={20} tintColor={brand.purple} />
+        <AppIcon name={item.icon} size={20} tintColor={brand.purple} />
       </View>
       <View style={styles.body}>
         <Text style={styles.title}>{item.title}</Text>
@@ -36,7 +36,7 @@ export function EarnCard({ item, onPress, isLast }: EarnCardProps) {
       </View>
       <View style={styles.trailing}>
         <Text style={styles.reward}>{formatRewardBp(item.rewardBp)}</Text>
-        <SymbolView name="chevron.right" size={12} tintColor={brand.gray400} />
+        <AppIcon name="chevron.right" size={12} tintColor={brand.gray400} />
       </View>
     </Pressable>
   );

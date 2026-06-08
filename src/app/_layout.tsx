@@ -1,49 +1,29 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
+import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 
-import AppTabs from '@/components/app-tabs';
 import { AppThemeProvider, useAppTheme } from '@/contexts/app-theme-context';
+import { AuthProvider } from '@/contexts/auth-context';
 
-function ThemedApp() {
-  const { colorScheme, brand, isDark } = useAppTheme();
-
-  const navigationTheme =
-    colorScheme === 'dark'
-      ? {
-          ...DarkTheme,
-          colors: {
-            ...DarkTheme.colors,
-            background: brand.screen,
-            card: brand.white,
-            text: brand.gray900,
-            border: brand.gray200,
-            primary: brand.magenta,
-          },
-        }
-      : {
-          ...DefaultTheme,
-          colors: {
-            ...DefaultTheme.colors,
-            background: brand.screen,
-            card: brand.white,
-            text: brand.gray900,
-            border: brand.gray200,
-            primary: brand.magenta,
-          },
-        };
+function RootNavigator() {
+  const { isDark } = useAppTheme();
 
   return (
-    <ThemeProvider value={navigationTheme}>
+    <>
       <StatusBar style={isDark ? 'light' : 'dark'} />
-      <AppTabs />
-    </ThemeProvider>
+      <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="auth" options={{ animation: 'slide_from_bottom' }} />
+      </Stack>
+    </>
   );
 }
 
-export default function TabLayout() {
+export default function RootLayout() {
   return (
     <AppThemeProvider>
-      <ThemedApp />
+      <AuthProvider>
+        <RootNavigator />
+      </AuthProvider>
     </AppThemeProvider>
   );
 }

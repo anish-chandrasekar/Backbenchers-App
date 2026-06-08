@@ -1,5 +1,5 @@
 import { router } from "expo-router";
-import { SymbolView } from "expo-symbols";
+import { AppIcon } from "@/components/ui/app-icon";
 import { useEffect, useMemo, useState } from "react";
 import {
   ActivityIndicator,
@@ -99,7 +99,7 @@ export function HuntScreen() {
         <HuntHeader city={city ?? ""} />
 
         <View style={styles.searchRow}>
-          <SymbolView
+          <AppIcon
             name="magnifyingglass"
             size={18}
             tintColor={brand.gray400}

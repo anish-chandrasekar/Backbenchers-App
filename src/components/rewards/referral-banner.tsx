@@ -1,4 +1,4 @@
-import { SymbolView } from 'expo-symbols';
+import { AppIcon } from '@/components/ui/app-icon';
 import { Alert, Pressable, Share, StyleSheet, Text, View } from 'react-native';
 
 import type { BrandPalette } from '@/constants/brand';
@@ -26,7 +26,7 @@ export function ReferralBanner({ compact }: ReferralBannerProps) {
   return (
     <View style={[styles.wrap, compact && styles.wrapCompact]}>
       <View style={styles.iconBox}>
-        <SymbolView name="person.2.fill" size={22} tintColor={brand.purple} />
+        <AppIcon name="person.2.fill" size={22} tintColor={brand.purple} />
       </View>
       <View style={styles.copy}>
         <Text style={styles.title}>Invite friends</Text>
