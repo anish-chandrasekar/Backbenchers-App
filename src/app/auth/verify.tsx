@@ -7,8 +7,7 @@ import {
   Pressable,
   ScrollView,
   Text,
-  TextInput,
-  View,
+  TextInput
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -40,7 +39,7 @@ export default function VerifyScreen() {
       return;
     }
 
-    router.replace('/');
+    router.replace('/auth/studentidscreen');;
   }
 
   async function handleResend() {

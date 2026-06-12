@@ -1,11 +1,10 @@
-import { router } from 'expo-router';
 import { AppIcon } from '@/components/ui/app-icon';
+import { router } from 'expo-router';
 import { Pressable, Text, View } from 'react-native';
 
 import type { BrandPalette } from '@/constants/brand';
 import { useBrand } from '@/hooks/use-brand';
 import { useThemedStyles } from '@/hooks/use-themed-styles';
-
 type HuntHeaderProps = {
   title?: string;
   subtitle?: string;
@@ -19,7 +18,7 @@ export function HuntHeader({
   title = 'Hunt Deals',
   subtitle = 'Student savings near you',
   city,
-  showMapButton = true,
+  showMapButton = false,
   showBack = false,
   onBack,
 }: HuntHeaderProps) {

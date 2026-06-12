@@ -23,6 +23,7 @@ const config: ExpoConfig = {
     permissions: [
       'android.permission.ACCESS_COARSE_LOCATION',
       'android.permission.ACCESS_FINE_LOCATION',
+      'android.permission.INTERNET',
     ],
     package: 'com.backbenchers.app',
   },
@@ -31,6 +32,7 @@ const config: ExpoConfig = {
     favicon: './assets/images/favicon.png',
   },
   plugins: [
+    'expo-font',
     'expo-router',
     [
       'expo-location',

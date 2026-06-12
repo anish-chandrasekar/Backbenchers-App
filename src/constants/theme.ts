@@ -1,10 +1,3 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
- */
-
-import '@/global.css';
-
 import { Platform } from 'react-native';
 
 export const Colors = {
@@ -28,28 +21,39 @@ export const Colors = {
 
 export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
 
+// --- CLEANED & COMPLETE FONTS OBJECT ---
 export const Fonts = Platform.select({
   ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
-    sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
+    sans: 'Poppins_400Regular',
+    sansSemiBold: 'Poppins_600SemiBold',
+    sansBold: 'Poppins_700Bold',
     serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
     rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
     mono: 'ui-monospace',
   },
-  default: {
-    sans: 'normal',
+  android: {
+    sans: 'Poppins_400Regular',
+    sansSemiBold: 'Poppins_600SemiBold',
+    sansBold: 'Poppins_700Bold',
     serif: 'serif',
     rounded: 'normal',
     mono: 'monospace',
   },
   web: {
-    sans: 'var(--font-display)',
+    sans: 'Poppins, var(--font-display)',
+    sansSemiBold: 'Poppins-SemiBold, var(--font-display)',
+    sansBold: 'Poppins-Bold, var(--font-display)',
     serif: 'var(--font-serif)',
     rounded: 'var(--font-rounded)',
     mono: 'var(--font-mono)',
+  },
+  default: {
+    sans: 'Poppins_400Regular',
+    sansSemiBold: 'Poppins_600SemiBold',
+    sansBold: 'Poppins_700Bold',
+    serif: 'serif',
+    rounded: 'normal',
+    mono: 'monospace',
   },
 });
 

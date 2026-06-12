@@ -32,7 +32,7 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 
 async function fetchProfile(userId: string): Promise<UserProfile | null> {
   const { data, error } = await supabase
-    .from('profiles')
+    .from('user')
     .select('*')
     .eq('id', userId)
     .single();
