@@ -66,7 +66,7 @@ export function ShopDetailScreen({ shop, promotions, promotionsLoading }: ShopDe
           <Image source={{ uri: shop.imageUri }} style={styles.hero} contentFit="cover" />
           <View style={styles.heroOverlay} />
           <View style={[styles.heroHeader, { paddingTop: insets.top + Spacing.two }]}>
-            <Pressable onPress={() => router.push('/hunt')} style={styles.backFloating}>
+            <Pressable onPress={() => router.back()} style={styles.backFloating}>
               <AppIcon name="chevron.left" size={20} tintColor="#FFFFFF" />
             </Pressable>
             {/* {headlineDiscount ? (

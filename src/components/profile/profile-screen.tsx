@@ -517,7 +517,7 @@ function createStyles(brand: BrandPalette) {
 
     primaryGuestButton: {
       width: '100%',
-      backgroundColor: brand.purple,
+      backgroundColor: brand.magenta,
       paddingVertical: 16,
       borderRadius: 18,
       alignItems: 'center',
@@ -533,14 +533,14 @@ function createStyles(brand: BrandPalette) {
     secondaryGuestButton: {
       width: '100%',
       borderWidth: 1.5,
-      borderColor: brand.purple,
+      borderColor: brand.magenta,
       paddingVertical: 16,
       borderRadius: 18,
       alignItems: 'center',
     },
 
     secondaryGuestButtonText: {
-      color: brand.purple,
+      color: brand.magenta,
       fontSize: 17,
       fontWeight: '700',
     },

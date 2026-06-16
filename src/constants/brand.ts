@@ -29,55 +29,60 @@ export const BrandGradientLayout: Record<
 };
 
 export const BrandLight = {
-  screen: '#F5F5F7',
+  screen: '#F2F0FA',
 
-  purple: '#7C3AED',
-  purpleDark: '#5B21B6',
-  purpleDeep: '#4B0082',
-  purpleLight: '#EDE9FE',
-  purpleSoft: '#F5F0FF',
-  purpleMuted: '#A78BFA',
+  // Purple — richer, more saturated, feels electric not pastel
+  purple: '#6D28D9',
+  purpleDark: '#4C1D95',
+  purpleDeep: '#3B0764',
+  purpleLight: '#E5D9FB',
+  purpleSoft: '#F3EEFF',
+  purpleMuted: '#9B6EF3',
 
   /** Magenta — primary CTAs, name highlights, active accents */
-  magenta: '#E91E63',
-  magentaDark: '#BE185D',
-  magentaLight: '#FCE7F3',
-  magentaSoft: '#FDF2F8',
-  magentaMuted: '#F472B6',
+  // Hotter pink, not dusty rose
+  magenta: '#DB1A6A',
+  magentaDark: '#9D0E4A',
+  magentaLight: '#FAD6E8',
+  magentaSoft: '#FEF0F6',
+  magentaMuted: '#F063A4',
 
+  // Surfaces — warm white with a faint violet tint so whites feel on-brand
   white: '#FFFFFF',
-  gray50: '#F5F5F7',
-  gray100: '#F3F4F6',
-  gray200: '#E5E7EB',
-  gray400: '#9CA3AF',
-  gray600: '#4B5563',
-  gray900: '#111827',
+  gray50: '#F2F0FA',
+  gray100: '#EAE8F5',
+  gray200: '#D6D2EC',
+  gray400: '#8B87A8',
+  gray600: '#4A4568',
+  gray900: '#0F0D1E',  // near-black with a purple undertone
 } as const;
 
 export const BrandDark = {
-  screen: '#0E0E14',
+  screen: '#0A0812',
 
-  purple: '#A78BFA',
-  purpleDark: '#8B5CF6',
-  purpleDeep: '#6D28D9',
-  purpleLight: '#2E2444',
-  purpleSoft: '#1A1630',
-  purpleMuted: '#C4B5FD',
+  // Purple — bright enough to pop on dark without washing out
+  purple: '#B07EFF',
+  purpleDark: '#9B5EF5',
+  purpleDeep: '#7C3AED',
+  purpleLight: '#2A1F4A',
+  purpleSoft: '#180F35',
+  purpleMuted: '#D0AFFF',
 
-  magenta: '#F472B6',
-  magentaDark: '#EC4899',
-  magentaLight: '#2D1A28',
-  magentaSoft: '#1F1218',
-  magentaMuted: '#F9A8D4',
+  // Magenta — stays hot, not faded
+  magenta: '#FF4D9E',
+  magentaDark: '#E0287A',
+  magentaLight: '#3A102A',
+  magentaSoft: '#240A1A',
+  magentaMuted: '#FF85BE',
 
-  /** Elevated surfaces (cards, inputs) */
-  white: '#1C1C26',
-  gray50: '#14141A',
-  gray100: '#252532',
-  gray200: '#353545',
-  gray400: '#9CA3AF',
-  gray600: '#D1D5DB',
-  gray900: '#F9FAFB',
+  /** Elevated surfaces — deep purple-tinted blacks, not grey */
+  white: '#16112A',   // card surface
+  gray50: '#0D0A1C',  // page background
+  gray100: '#211840',  // subtle raised surface
+  gray200: '#312558',  // borders, dividers
+  gray400: '#8A82B0',  // placeholder, disabled
+  gray600: '#C5BEED',  // secondary text
+  gray900: '#F0ECFF',  // primary text — warm white with purple tint
 } as const;
 
 export type BrandPalette = typeof BrandLight | typeof BrandDark;

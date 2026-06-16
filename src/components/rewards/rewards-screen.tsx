@@ -1,5 +1,5 @@
-import { router } from 'expo-router';
 import { AppIcon } from '@/components/ui/app-icon';
+import { router } from 'expo-router';
 import { Alert, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -148,12 +148,12 @@ export function RewardsScreen() {
               onPress: () =>
                 Alert.alert('History', 'Full transaction history is coming soon.'),
             },
-            {
-              id: 'scan',
-              label: 'Scan',
-              icon: 'qrcode',
-              onPress: () => Alert.alert('Scan', 'Scan at partner stores to redeem BP.'),
-            },
+            // {
+            //   id: 'scan',
+            //   label: 'Scan',
+            //   icon: 'qrcode',
+            //   onPress: () => Alert.alert('Scan', 'Scan at partner stores to redeem BP.'),
+            // },
           ]}
         />
 
